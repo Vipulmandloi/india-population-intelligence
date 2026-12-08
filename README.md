@@ -1,82 +1,70 @@
 # India Population Intelligence
 
-A Streamlit analytics platform for exploring **1.5 billion synthetic population records**, **397.1 million synthetic households**, and **36 States and Union Territories**. It demonstrates how to build, validate and serve production-scale analytical data on a 16 GB laptop. Every interaction queries compact, precomputed DuckDB aggregates. All outputs describe a synthetic scenario.
+**[Open the live dashboard](https://india-population-intelligence-zqswauvqgeangeb7sgs6tw.streamlit.app/)** · [V2.0.0 release](https://github.com/Vipulmandloi/india-population-intelligence/releases/tag/v2.0.0) · [Technical case study](docs/portfolio-case-study.md)
 
-![Executive Overview](docs/screenshots/executive-overview.jpg)
+![Release](https://img.shields.io/badge/release-v2.0.0-0078D4) ![Runtime](https://img.shields.io/badge/Python-3.12_QA_%7C_3.14_hosted-3776AB) ![DuckDB](https://img.shields.io/badge/DuckDB-analytics-FFD000) ![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-FF4B4B)
 
-## What the project demonstrates
+A data engineering and analytics portfolio project that turns production-scale synthetic population data into a responsive dashboard.
 
-- Resumable, transactional aggregation of 15,000 Parquet shards.
-- Portable baseline and multidimensional DuckDB artifacts totaling 16.27 MiB.
-- Independently validated counts, eligibility, weighted benchmarks and cross-tab denominators.
-- Twelve workspaces, interactive geography, state profiles, comparison reports and analyst exports.
-- Python 3.12, Streamlit, DuckDB, Pandas, Plotly and Parquet.
+| Synthetic people | Synthetic households | States and UTs | Workspaces | Regression tests passed | Statistical checks passed |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,500,000,000 | 397,105,805 | 36 | 12 | 53 | 4,049 |
 
-## Workspaces
+**Synthetic-data disclosure.** Figures describe a generated scenario. They do not represent actual individuals or official Indian population statistics.
 
-| Explore | Analyze | Validate |
+![Live production Executive Overview](docs/screenshots/production/executive-overview.jpg)
+
+## What you can do
+
+Explore modeled geographic differences, compare States and UTs against national benchmarks, and inspect synthetic education, employment, income and household distributions. The project demonstrates how analysts can prototype regional scorecards, validate denominator definitions and export reproducible scenario breakdowns.
+
+| Geography and population | Social and economic analysis | Comparison and evidence |
 | --- | --- | --- |
 | Executive Overview | Education Intelligence | State Intelligence |
 | Geographic Intelligence | Employment & Economy | State Comparison |
 | Demographic Intelligence | Digital & Financial | Population Explorer |
 | Social Composition | Households & Wellbeing | Data Quality & Methodology |
 
-[Geography](docs/screenshots/geography.jpg) · [Demographics](docs/screenshots/demographics.jpg) · [Education](docs/screenshots/education.jpg) · [Employment](docs/screenshots/employment.jpg) · [State profile](docs/screenshots/state-profile.jpg) · [State comparison](docs/screenshots/state-comparison.jpg) · [Multidimensional Explorer](docs/screenshots/multidimensional-explorer.jpg) · [Methodology](docs/screenshots/methodology.jpg)
+### Live screenshot gallery
 
-## Run locally
+[Executive Overview](docs/screenshots/production/executive-overview.jpg) · [Geographic Intelligence](docs/screenshots/production/geographic-intelligence.jpg) · [Population Explorer](docs/screenshots/production/population-explorer.jpg) · [State Profile](docs/screenshots/production/state-profile.jpg) · [Benchmark Comparisons](docs/screenshots/production/benchmark-comparison.jpg) · [Employment and Income](docs/screenshots/production/employment-income.jpg) · [Advanced Analytics](docs/screenshots/production/advanced-analytics.jpg) · [Data Quality and Methodology](docs/screenshots/production/data-quality-methodology.jpg) · [Mobile Overview](docs/screenshots/production/mobile-overview.jpg)
 
-Use Python 3.12 from the repository or extracted release root.
-
-```text
-python -m venv .venv
-```
-
-Windows PowerShell
-
-```powershell
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
-```
-
-Linux or macOS shell
-
-```sh
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
-```
-
-Both serving artifacts are discovered under `data/`. `INDIA_DB_PATH` and `INDIA_ADVANCED_DB_PATH` can override the respective files. `INDIA_APP_MODE=production` requires an explicit baseline path and enforces the v3.4 production scope. All serving connections use read-only access.
-
-## Architecture and verification
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["Synthetic Parquet + manifest"] --> B["Transactional batch rollups"]
-    B --> C["Checksum-pinned DuckDB serving files"]
-    C --> D["Independent aggregate QA"]
-    C --> E["Streamlit + Plotly"]
-    E --> F["Charts, CSV and printable HTML"]
+    S["Selected Census and PLFS inputs + generated assumptions"] --> G["v3.4 synthetic generator"]
+    G --> P["15,000 Parquet shards + ordered manifest"]
+    P --> R["Bounded DuckDB aggregation + transactional batch ledger"]
+    R --> B["42 baseline serving projections"]
+    R --> A["19 advanced aggregate tables"]
+    B --> Q["Independent reconciliation"]
+    A --> Q
+    B --> D["Read-only Streamlit queries + revision-aware cache"]
+    A --> D
+    D --> U["Plotly, tables, CSV and printable HTML"]
 ```
 
-P4D executed 4,049 independent full-aggregate checks and separately reconciled a 100,000-record shard. The P5 release report records the final test matrix, security advisories, benchmarks and browser coverage. On the Ryzen 7 4800H test laptop, the P5 single-session AppTest run reached the first Overview in 5.68 seconds and rendered the advanced Explorer in 109 ms median. At five concurrent local sessions the advanced Explorer median was 700 ms, with a 219 MiB peak process working set. These timings exclude browser painting and network latency. [Statistical methods and reproduction](docs/p4d-validation.md) · [P5 results](docs/p5-release.md) · [Technical architecture](docs/architecture.md)
+The offline pipeline amortizes expensive aggregation into compact serving files. It commits each batch and its checkpoint together, so restart can verify inputs and resume without doubling counts. The UI queries the two aggregate snapshots, about **16.27 MiB** combined. Rates use summed numerators and eligible denominators, and cached results are keyed by artifact revision. No dashboard interaction scans raw Parquet.
 
-## Repository guide
+Production smoke testing observed **509 ms median** across twelve single-session workspace transitions to a visible heading. Separate laptop AppTest measurements found a **109 ms median** for the advanced Explorer with one session and **700 ms** with five. The latter run peaked at **219 MiB** process working set. These runs use different timing boundaries and do not establish production capacity.
 
-| Location | Purpose |
-| --- | --- |
-| `app.py`, `workspaces.py`, `intelligence.py`, `ui.py` | Application, profiles, comparisons and presentation |
-| `dashboard_data.py`, `advanced_data.py`, `advanced_analytics.py` | Artifact validation and query contracts |
-| `build_analytics.py`, `build_advanced.py`, `release_snapshot.py` | Engineering pipelines and serving artifact publication |
-| `validate_p4d.py`, `tests/`, `benchmark_release.py` | Statistical, application and performance checks |
-| `data/`, `assets/`, `docs/` | Serving artifacts, geometry and documentation |
+## Run locally
 
-## Deployment and limitations
+Use Python 3.12 for the locally verified setup. Hosted deployment was verified on Linux Python 3.14.10. Clone the repository or extract the GitHub release source and run from its root.
 
-The Community Cloud candidate uses root `app.py`, Python 3.12, `requirements.txt`, and the bundled files. Release verification, deployment order and rollback are in the release report. [P5 runbook](docs/p5-release.md)
+```sh
+python -m venv .venv
+python -m pip install -r requirements.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+```
 
-The model uses historical calibration inputs and synthetic assumptions. It cannot support official estimates, district or mother-tongue analysis, household wealth or exact income percentiles. Potential extensions include additional joint grains and separately validated geographic models. Geographic assets are credited to DataMeet via geoBoundaries and GeoDataViewer. [Attribution and distribution](NOTICE.md)
+Activate the virtual environment before the last two commands, or use `.venv/bin/python` on Linux and macOS or `.venv\Scripts\python.exe` on Windows. Both serving files are discovered in `data/`. Optional operator overrides are documented in the [release guide](docs/p5-release.md). The tagged source includes both materialized DuckDB files as ordinary Git blobs.
 
-## Deployment links
+## Methodology, provenance and limits
 
-[Original public dashboard](https://india-population-intelligence-zqswauvqgeangeb7sgs6tw.streamlit.app/). This branch is the V2 staging candidate. The separate staging URL will be added after hosted verification.
-[Proposed V2 release notes](docs/release-v2.md)
+Generation uses selected Census 2011 targets, including state and demographic calibrations, plus configured PLFS 2025 employment inputs. Telangana uses a documented proxy for some historical inputs. Income, household characteristics and many socioeconomic attributes use generated assumptions. Independent SQL reconciles national and state totals, joint distributions and metric denominators. Representative application tests inspect chart, table and export behavior. [Statistical validation](docs/p4d-validation.md) · [Production verification](docs/production-verification.md)
+
+The release cannot provide official statistics, district estimates, exact income percentiles or household wealth estimates. Supported intersections are those preserved in actual aggregate grains. Hosted CPU and memory telemetry and full accessibility compliance remain unverified. The boundaries derive from DataMeet via geoBoundaries/GeoDataViewer under CC BY 2.5 India. Project rights and third-party attribution are described in [NOTICE.md](NOTICE.md). No project-wide open-source license is asserted.
+
+[Architecture details](docs/architecture.md) · [Case study](docs/portfolio-case-study.md) · [Release notes](docs/v2-release-notes.md)
