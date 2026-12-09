@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A data engineering portfolio project that serves interactive analytics for a 1.5 billion-record synthetic population scenario.">
+  <title>India Population Intelligence | Vipul Mandloi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+  <a class="brand" href="#main">Vipul Mandloi</a>
+  <nav aria-label="Showcase">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#engineering">Engineering</a>
+    <a href="#validation">Validation</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Data engineering portfolio</p>
+        <h1 id="title">India Population Intelligence</h1>
+        <p class="intro">An interactive analytics project built to explore a 1.5 billion-record synthetic population scenario on a single laptop.</p>
+        <div class="actions">
+          <a class="button primary" href="https://india-population-intelligence-zqswauvqgeangeb7sgs6tw.streamlit.app/">Launch interactive dashboard <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/Vipulmandloi/india-population-intelligence">View GitHub repository</a>
+        </div>
+        <p class="disclosure"><strong>Synthetic data.</strong> The simulation represents a generated scenario. Its figures describe neither real individuals nor official Indian population statistics.</p>
+      </div>
+      <figure class="hero-figure">
+        <a href="screenshots/executive-overview.jpg"><img src="screenshots/executive-overview.jpg" alt="Production dashboard Executive Overview showing national summary metrics and an India population map"></a>
+        <figcaption>Executive Overview in the live Streamlit app</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="wrap">
+    <dl class="stats" aria-label="Scenario scale">
+      <div><dt>Synthetic people</dt><dd>1.5B</dd></div>
+      <div><dt>Synthetic households</dt><dd>397.1M</dd></div>
+      <div><dt>States and UTs</dt><dd>36</dd></div>
+      <div><dt>Analytical workspaces</dt><dd>12</dd></div>
+    </dl>
+    <section id="dashboard" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Inside the dashboard</h2>
+      <p class="section-intro">Explore modeled differences across regions, compare benchmarks, or export a selected scenario as CSV or printable HTML.</p>
+      <div class="gallery">
+        <figure>
+          <a href="screenshots/geographic-intelligence.jpg" aria-label="Open full-size Geographic Intelligence screenshot"><img src="screenshots/geographic-intelligence.jpg" alt="Geographic Intelligence workspace in the production dashboard" loading="lazy"></a>
+          <figcaption><h3>Geographic Intelligence</h3><p>Select a State or Union Territory on the map and inspect its modeled population.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="screenshots/benchmark-comparison.jpg" aria-label="Open full-size State Comparisons screenshot"><img src="screenshots/benchmark-comparison.jpg" alt="State Comparisons workspace in the production dashboard" loading="lazy"></a>
+          <figcaption><h3>State Comparisons</h3><p>Compare regional indicators and examine gaps against a national benchmark.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="screenshots/advanced-analytics.jpg" aria-label="Open full-size Advanced Analytics screenshot"><img src="screenshots/advanced-analytics.jpg" alt="Advanced Analytics workspace in the production dashboard" loading="lazy"></a>
+          <figcaption><h3>Advanced Analytics</h3><p>Explore supported cross-tabs for outcomes such as education by age.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="engineering" aria-labelledby="engineering-title">
+      <h2 id="engineering-title">From Parquet to interactive analytics</h2>
+      <p class="section-intro">Bounded offline aggregation makes the full scenario explorable through two DuckDB snapshots totaling about 16.27 MiB.</p>
+      <ol class="pipeline">
+        <li><h3>Generate</h3><p>Write 15,000 Parquet shards and a manifest using selected Census 2011 and PLFS 2025 inputs alongside modeled assumptions.</p></li>
+        <li><h3>Aggregate</h3><p>Commit DuckDB rollups and their batch checkpoints together so a resumed build can avoid double counting.</p></li>
+        <li><h3>Reconcile</h3><p>Validate totals and eligible denominators independently. Publish 42 baseline projections and 19 advanced aggregate tables.</p></li>
+        <li><h3>Serve</h3><p>Query read-only DuckDB snapshots from Streamlit. Use Pandas and Plotly for tables and charts, with no raw shard scans during interaction.</p></li>
+      </ol>
+      <p><a href="https://github.com/Vipulmandloi/india-population-intelligence/blob/main/docs/architecture.md">Read the architecture</a> <span aria-hidden="true">·</span> <a href="https://github.com/Vipulmandloi/india-population-intelligence/blob/main/docs/portfolio-case-study.md">Read the technical case study</a></p>
+    </section>
+    <section id="validation" class="evidence" aria-labelledby="validation-title">
+      <div>
+        <h2 id="validation-title">Validation and performance</h2>
+        <p>Independent SQL reconciled population and household totals across all 36 States and UTs. The application tests covered charts, tables, exports, and fallback behavior.</p>
+        <p>Production smoke testing recorded a 509 ms median across 12 single-session workspace transitions to a visible heading.</p>
+        <p><a href="https://github.com/Vipulmandloi/india-population-intelligence/blob/main/docs/p4d-validation.md">Statistical validation</a> <span aria-hidden="true">·</span> <a href="https://github.com/Vipulmandloi/india-population-intelligence/blob/main/docs/production-verification.md">Production verification</a></p>
+      </div>
+      <dl class="results">
+        <div><dt>Aggregate checks passed</dt><dd>4,049</dd></div>
+        <div><dt>Regression tests passed</dt><dd>53</dd></div>
+      </dl>
+    </section>
+    <section class="role" aria-labelledby="role-title">
+      <h2 id="role-title">Project role and workflow</h2>
+      <p>Vipul Mandloi directed scope, acceptance criteria, and release approvals. OpenAI Codex assisted with implementation, testing, audits, and documentation.</p>
+      <p><a href="https://github.com/Vipulmandloi/india-population-intelligence/releases/tag/v2.0.0">View the V2.0.0 release</a> <span aria-hidden="true">·</span> <a href="https://github.com/Vipulmandloi/india-population-intelligence/blob/main/NOTICE.md">Data and boundary attribution</a></p>
+    </section>
+  </div>
+</main>
+<footer class="wrap footer"><span>India Population Intelligence</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,3 +1,0 @@
-*.duckdb filter=lfs diff=lfs merge=lfs -text
-/data/india_population_release.duckdb -filter -diff -merge -text
-/data/advanced-v1.duckdb -filter -diff -merge -text
